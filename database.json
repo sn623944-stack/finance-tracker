@@ -1,0 +1,52 @@
+{
+    "users": {
+        "varun": "v@123",
+        "Mayank": "m@123"
+    },
+    "transactions": {
+        "varun": [
+            {
+                "id": "00715ca1-f69f-469f-b442-c23baadb6d69",
+                "type": "expense",
+                "category": "Transportation",
+                "amount": 2000.0,
+                "description": "bus",
+                "date": "2026-05-08"
+            },
+            {
+                "id": "8975fa13-ab25-4407-9adb-d0ef6455a581",
+                "type": "expense",
+                "category": "Shopping",
+                "amount": 1000.0,
+                "description": "farewell",
+                "date": "2026-05-08"
+            },
+            {
+                "id": "add86f69-1712-49bf-af9b-08788f2850de",
+                "type": "income",
+                "category": "Salary",
+                "amount": 10000.0,
+                "description": "may income",
+                "date": "2026-05-08"
+            }
+        ],
+        "Mayank": [
+            {
+                "id": "94e467bf-9ec3-496b-8234-7210ca120803",
+                "type": "expense",
+                "category": "Housing",
+                "amount": 15000.0,
+                "description": "monthly expense",
+                "date": "2026-05-08"
+            },
+            {
+                "id": "45a0f033-c92c-4de4-ba86-1092b4730f6f",
+                "type": "income",
+                "category": "Salary",
+                "amount": 50000.0,
+                "description": "income",
+                "date": "2026-05-08"
+            }
+        ]
+    }
+}

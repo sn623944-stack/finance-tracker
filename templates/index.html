@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Tracker - Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Chart.js for beautiful graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <span class="logo">$</span>
+            <h1>Finance Tracker</h1>
+        </div>
+        <div class="user-menu">
+            <span class="username">Welcome, {{ username }}</span>
+            <button onclick="confirmReset()" class="btn btn-reset">Reset Tracker</button>
+            <a href="/logout" class="btn btn-logout">Logout</a>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- KPI Cards -->
+        <section class="cards-row">
+            <div class="card card-balance">
+                <h3>Total Balance</h3>
+                <p id="totalBalance">$0.00</p>
+            </div>
+            <div class="card card-income">
+                <h3>Total Income</h3>
+                <p id="totalIncome">$0.00</p>
+            </div>
+            <div class="card card-expense">
+                <h3>Total Expenses</h3>
+                <p id="totalExpense">$0.00</p>
+            </div>
+        </section>
+
+        <div class="content-split">
+            <!-- Left Panel: Form & Analytics -->
+            <div class="left-panel">
+                <div class="panel form-panel">
+                    <h2 id="formTitle">Add Transaction</h2>
+                    <form id="transactionForm">
+                        <input type="hidden" id="txId">
+                        <div class="type-toggle">
+                            <button type="button" id="typeExpense" class="toggle-btn active" onclick="setType('expense')">Expense</button>
+                            <button type="button" id="typeIncome" class="toggle-btn" onclick="setType('income')">Income</button>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Amount ($)</label>
+                                <input type="number" id="amount" step="0.01" required placeholder="0.00">
+                            </div>
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="date" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="category" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text" id="description" placeholder="Optional notes...">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="submitBtn" class="btn btn-primary">Add Transaction</button>
+                            <button type="button" id="cancelBtn" class="btn btn-cancel hidden" onclick="resetForm()">Cancel Edit</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel chart-panel">
+                    <h2>Analytics</h2>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: List view -->
+            <div class="right-panel">
+                <div class="panel list-panel">
+                    <div class="list-header">
+                        <h2>Transactions</h2>
+                        <div class="filters">
+                            <input type="text" id="searchBar" placeholder="Search description..." oninput="renderList()">
+                            <select id="filterType" onchange="renderList()">
+                                <option value="all">All Types</option>
+                                <option value="income">Income Only</option>
+                                <option value="expense">Expense Only</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="transactionsList" class="tx-list">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+<div id="g_id_onload"
+     data-client_id="667782860472-59vi7omt6dfnkm3jjh6t2t0pdu40b3l9.apps.googleusercontent.com"
+     data-callback="handleCredentialResponse">
+</div>
+
+<div class="g_id_signin"></div>
+
+<script>
+function handleCredentialResponse(response) {
+    console.log("Encoded JWT ID token: " + response.credential);
+}
+</script>
+</body>
+</html>
